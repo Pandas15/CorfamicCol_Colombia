@@ -3,282 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex,nofollow">
-<title>Radicaciones MIS Aplicaciones · ICBF</title>
+<title>CORFAMICOL · Convocatorias</title>
 <style>
     :root{
         --ink:#16241B; --bg:#FBF9F4; --paper:#fff; --line:#E3DDD0;
         --forest:#0E3B24; --moss:#4E8F2B; --coral:#B9337F; --amber:#C97C10; --muted:#6E7469;
-        --blue:#1D5A8F;
     }
     *{margin:0;padding:0;box-sizing:border-box;}
     body{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);
-        color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;}
-    h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:600;color:var(--forest);}
-    .wrap{width:92%;max-width:1180px;margin:0 auto;}
-
-    /* portada con clave */
-    #gate{position:fixed;inset:0;background:var(--forest);display:flex;align-items:center;justify-content:center;
-        z-index:99;padding:1.5rem;}
-    #gate .box{background:var(--paper);padding:2.6rem 2.2rem;max-width:420px;width:100%;border-top:3px solid var(--amber);}
-    #gate h1{font-size:1.5rem;margin-bottom:.4rem;}
-    #gate p{color:var(--muted);font-size:.92rem;margin-bottom:1.4rem;}
-    #gate input{width:100%;padding:.75rem .9rem;border:1px solid var(--line);font-size:1rem;letter-spacing:.12em;text-align:center;}
-    #gate button{margin-top:.9rem;width:100%;padding:.8rem;background:var(--forest);color:#fff;border:0;
-        font-size:.95rem;font-weight:600;letter-spacing:.06em;cursor:pointer;text-transform:uppercase;}
-    #gate button:hover{background:#175335;}
-    #gate .err{color:#B3332E;font-size:.85rem;margin-top:.7rem;display:none;}
+        color:var(--ink);line-height:1.62;-webkit-font-smoothing:antialiased;}
+    h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:600;color:var(--forest);}
+    .wrap{width:90%;max-width:1080px;margin:0 auto;}
 
     .topbar{background:var(--paper);border-bottom:1px solid var(--line);}
-    .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;flex-wrap:wrap;}
-    .brand-txt b{display:block;font-family:Georgia,serif;font-size:1.02rem;letter-spacing:.05em;color:var(--forest);}
-    .brand-txt span{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
-    .live{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
-    .live b{color:var(--moss);}
+    .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0;flex-wrap:wrap;}
+    .brand{display:flex;align-items:center;gap:.8rem;}
+    .brand img{height:52px;width:auto;}
+    .brand-txt{border-left:1px solid var(--line);padding-left:.8rem;}
+    .brand-txt b{display:block;font-family:Georgia,serif;font-size:1.08rem;letter-spacing:.06em;color:var(--forest);}
+    .brand-txt span{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
 
-    .hero{padding:2.4rem 0 1.6rem;border-bottom:1px solid var(--line);}
-    .kicker{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:700;
-        display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem;}
+    .hero{padding:3.4rem 0 2.4rem;border-bottom:1px solid var(--line);}
+    .kicker{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);font-weight:700;
+        display:flex;align-items:center;gap:.6rem;margin-bottom:1rem;}
     .kicker::before{content:"";width:34px;height:2px;background:var(--amber);display:block;}
-    .hero h1{font-size:2.1rem;line-height:1.15;}
-    .hero p{color:var(--muted);margin-top:.5rem;max-width:70ch;font-size:.95rem;}
+    .hero h1{font-size:2.5rem;line-height:1.15;}
+    .hero p{color:var(--muted);margin-top:.6rem;max-width:62ch;}
 
-    /* tarjetas resumen */
-    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9rem;margin:1.6rem 0 1.2rem;}
-    .kpi{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--forest);padding:1rem 1.1rem;}
-    .kpi .n{font-family:Georgia,serif;font-size:1.7rem;color:var(--forest);line-height:1.1;}
-    .kpi .l{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.25rem;}
-    .kpi.rad{border-left-color:var(--moss);} .kpi.rad .n{color:var(--moss);}
-    .kpi.rev{border-left-color:var(--amber);} .kpi.rev .n{color:var(--amber);}
-    .kpi.dev{border-left-color:var(--coral);} .kpi.dev .n{color:var(--coral);}
-
-    /* filtros */
-    .filtros{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem;}
-    .filtros input[type=search]{flex:1;min-width:220px;padding:.6rem .9rem;border:1px solid var(--line);font-size:.92rem;background:var(--paper);}
-    .filtros select{padding:.6rem .7rem;border:1px solid var(--line);font-size:.88rem;background:var(--paper);color:var(--ink);}
-    .chips{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.2rem;}
-    .chip{font-size:.78rem;padding:.32rem .8rem;border:1px solid var(--line);background:var(--paper);cursor:pointer;
-        border-radius:99px;color:#3E4A41;user-select:none;}
-    .chip.on{background:var(--forest);color:#fff;border-color:var(--forest);}
-
-    .tabla-scroll{overflow-x:auto;border:1px solid var(--line);background:var(--paper);}
-    table{width:100%;border-collapse:collapse;background:var(--paper);font-size:.86rem;min-width:760px;table-layout:fixed;}
-    thead th:nth-child(1){width:92px;} thead th:nth-child(2){width:100px;}
-    thead th:nth-child(3){width:165px;} thead th:nth-child(4){width:145px;}
-    thead th:nth-child(5){width:92px;}
-    td.respcell{max-width:320px;}
-    td.respcell .resp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
-    thead th{background:var(--forest);color:#F4F1E8;text-align:left;padding:.7rem .8rem;font-weight:600;
-        font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;}
-    tbody td{padding:.72rem .8rem;border-bottom:1px solid var(--line);vertical-align:top;}
-    tbody tr:hover{background:#FAF7EF;}
-    .tk{font-family:'SF Mono',Menlo,Consolas,monospace;font-weight:700;color:var(--blue);white-space:nowrap;}
-    .tk.sin{color:var(--muted);font-weight:400;font-style:italic;}
-    .badge{display:inline-block;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;
-        padding:.22rem .55rem;border-radius:3px;white-space:nowrap;}
-    .b-Radicado{background:#EAF3E1;color:#2F6B18;border:1px solid #CFE4BC;}
-    .b-Devuelto{background:#FBE7EF;color:#9C2455;border:1px solid #F0C6D8;}
-    .b-revision{background:#FDF2DD;color:#8A5308;border:1px solid #F0DCB4;}
-    .tipo{color:#3E4A41;}
-    .resp{color:var(--muted);font-size:.8rem;margin-top:.25rem;}
-    .fecha{white-space:nowrap;color:var(--muted);font-size:.8rem;}
-    .cont{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:.78rem;color:#4A554C;}
-    .vacio{background:var(--paper);border:1px dashed #CFC7B6;padding:2rem;text-align:center;color:var(--muted);}
-
-    footer{background:var(--paper);border-top:1px solid var(--line);padding:1.4rem 0;margin-top:2.5rem;}
-    .foot{font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
-    .foot b{color:var(--forest);}
-    @media(max-width:760px){
-        .hero h1{font-size:1.6rem;}
-        thead{display:none;}
-        tbody tr{display:block;border-bottom:2px solid var(--line);padding:.6rem .2rem;}
-        tbody td{display:block;border:0;padding:.22rem 0;}
-        tbody td::before{content:attr(data-l) " ";color:var(--muted);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;}
+    main{padding:3rem 0 4rem;}
+    .lista{display:grid;gap:1.1rem;}
+    .conv{
+        display:grid;grid-template-columns:1fr auto;gap:1.2rem;align-items:center;
+        background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--forest);
+        padding:1.5rem 1.7rem;text-decoration:none;color:inherit;transition:box-shadow .2s,transform .2s;
     }
+    .conv:hover{box-shadow:0 10px 26px rgba(0,0,0,.07);transform:translateY(-2px);}
+    .conv h2{font-size:1.25rem;margin-bottom:.3rem;}
+    .conv .meta{font-size:.92rem;color:#3E4A41;}
+    .conv .fecha{font-size:.86rem;color:var(--coral);font-weight:600;margin-top:.45rem;}
+    .estado{
+        font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;
+        padding:.26rem .7rem;border-radius:3px;background:#EAF3E1;color:#2F6B18;border:1px solid #CFE4BC;
+        white-space:nowrap;
+    }
+    .vacio{background:var(--paper);border:1px dashed #CFC7B6;padding:2.4rem 1.8rem;text-align:center;}
+    .vacio h2{font-size:1.1rem;margin-bottom:.4rem;}
+    .vacio p{color:var(--muted);font-size:.94rem;}
+
+    footer{background:var(--paper);border-top:1px solid var(--line);padding:1.8rem 0;}
+    .foot{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;
+        font-size:.84rem;color:var(--muted);}
+    .foot .f-brand{display:flex;align-items:center;gap:.7rem;}
+    .foot img{height:38px;}
+    .foot b{color:var(--forest);}
 </style>
 </head>
 <body>
 
-<div id="gate">
-    <div class="box">
-        <h1>Radicaciones MIS Aplicaciones</h1>
-        <p>Ingrese el código de acceso que le compartió el equipo de sistemas.</p>
-        <input id="clave" type="password" placeholder="••••••" autocomplete="off">
-        <button onclick="entrar()">Entrar</button>
-        <div class="err" id="err">Código incorrecto.</div>
-    </div>
-</div>
-
 <div class="topbar">
     <div class="wrap topbar-in">
-        <div class="brand-txt">
-            <b>ICBF · MIS APLICACIONES</b>
-            <span>Radicaciones de talento humano y beneficiarios</span>
+        <div class="brand">
+            <img src="logo_corfamicol.png" alt="CORFAMICOL">
+            <div class="brand-txt">
+                <b>CORFAMICOL</b>
+                <span>Corporación para las Familias de Colombia</span>
+            </div>
         </div>
-        <div class="live">Actualizado: <b id="actualizado">—</b></div>
     </div>
 </div>
 
 <div class="hero">
     <div class="wrap">
-        <div class="kicker">Seguimiento de trámites</div>
-        <h1>Radicaciones</h1>
-        <p>Cada solicitud enviada a MIS Aplicaciones con su número de ticket y la respuesta del ICBF. Los trámites sin número de ticket todavía no han sido radicados.</p>
+        <div class="kicker">Talento humano</div>
+        <h1>Convocatorias</h1>
+        <p>Vacantes de la Corporación para las Familias de Colombia. Cada convocatoria trae el municipio, los cargos, los requisitos y la fecha de cierre.</p>
     </div>
 </div>
 
-<main class="wrap">
-    <div class="kpis" id="kpis"></div>
-
-    <div class="filtros">
-        <input type="search" id="q" placeholder="Buscar por ticket, asunto, CZ o contrato…">
-        <select id="f-tipo"><option value="">Todo tipo de trámite</option></select>
-        <select id="f-cz"><option value="">Todo centro zonal</option></select>
-        <select id="f-estado">
-            <option value="">Todo estado</option>
-            <option value="Radicado">Radicado</option>
-            <option value="En revisión">En revisión</option>
-            <option value="Devuelto">Devuelto</option>
-        </select>
+<main>
+    <div class="wrap lista">
+        <a class="conv" href="postulacion1.html">
+            <div>
+                <h2>Convocatoria 1 — Aguachica (Cesar)</h2>
+                <div class="meta">Educación Inicial en el Hogar · 6 cargos · 360 cupos</div>
+                <div class="fecha">Cierre: martes 17/11/2026 a las 2:00 p.m.</div>
+            </div>
+            <span class="estado">Abierta</span>
+        </a>
     </div>
-    <div class="chips" id="chips"></div>
-
-    <div id="tabla-wrap"></div>
 </main>
 
 <footer>
     <div class="wrap foot">
-        <div><b>ICBF · MIS Aplicaciones</b> · Visor de radicaciones</div>
-        <div id="conteo"></div>
+        <div class="f-brand">
+            <img src="logo_corfamicol.png" alt="CORFAMICOL">
+            <div><b>CORFAMICOL</b> · Corporación para las Familias de Colombia · NIT 901.316.013-1</div>
+        </div>
     </div>
 </footer>
 
-<script>
-const CLAVE = "icbf2026";           // cambiar aquí
-const SESSION_KEY = "visor_mis_ok";
-
-function entrar(){
-    const v = document.getElementById('clave').value.trim().toLowerCase();
-    if (v === CLAVE){
-        sessionStorage.setItem(SESSION_KEY,'1');
-        document.getElementById('gate').style.display='none';
-        cargar();
-    } else {
-        document.getElementById('err').style.display='block';
-    }
-}
-document.getElementById('clave').addEventListener('keydown', e => { if(e.key==='Enter') entrar(); });
-
-let DATA = null, filtroTipo = '';
-
-const clsEstado = e => e === 'Radicado' ? 'b-Radicado' : (e === 'Devuelto' ? 'b-Devuelto' : 'b-revision');
-
-async function cargar(){
-    try{
-        const r = await fetch('data/radicaciones.json?t=' + Date.now());
-        DATA = await r.json();
-    }catch(e){
-        document.getElementById('tabla-wrap').innerHTML =
-            '<div class="vacio">No se pudo cargar la información. Intente recargar la página.</div>';
-        return;
-    }
-    document.getElementById('actualizado').textContent = fmtFecha(DATA.generado);
-    pintarKpis();
-    llenarSelects();
-    pintar();
-}
-
-function fmtFecha(iso){
-    if(!iso) return '—';
-    const d = new Date(iso);
-    return d.toLocaleString('es-CO',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
-}
-
-function pintarKpis(){
-    const c = DATA.casos;
-    const n = e => c.filter(x=>x.estado===e).length;
-    const k = [
-        ['total', c.length, 'Radicaciones'],
-        ['rad', n('Radicado'), 'Con ticket'],
-        ['rev', n('En revisión'), 'En revisión'],
-        ['dev', n('Devuelto'), 'Devueltas'],
-    ];
-    document.getElementById('kpis').innerHTML = k.map(([cl,v,l]) =>
-        `<div class="kpi ${cl==='total'?'':cl}"><div class="n">${v}</div><div class="l">${l}</div></div>`).join('');
-}
-
-function llenarSelects(){
-    const tipos = [...new Set(DATA.casos.map(c=>c.tipo))].sort();
-    const czs   = [...new Set(DATA.casos.map(c=>c.cz_full).filter(Boolean))].sort();
-    document.getElementById('f-tipo').insertAdjacentHTML('beforeend',
-        tipos.map(t=>`<option value="${t}">${t}</option>`).join(''));
-    document.getElementById('f-cz').insertAdjacentHTML('beforeend',
-        czs.map(t=>`<option value="${t}">${t}</option>`).join(''));
-}
-
-function pintar(){
-    const q = document.getElementById('q').value.toLowerCase().trim();
-    const ft = document.getElementById('f-tipo').value;
-    const fc = document.getElementById('f-cz').value;
-    const fe = document.getElementById('f-estado').value;
-
-    const lista = DATA.casos.filter(c => {
-        if (ft && c.tipo !== ft) return false;
-        if (fc && c.cz_full !== fc) return false;
-        if (fe && c.estado !== fe) return false;
-        if (filtroTipo && c.tipo !== filtroTipo) return false;
-        if (q){
-            const blob = [c.ticket,c.asunto,c.cz_full,c.contrato,c.solicitante,c.respuesta_icbf]
-                .join(' ').toLowerCase();
-            if (!blob.includes(q)) return false;
-        }
-        return true;
-    });
-
-    // chips por tipo (top 6 con conteo)
-    const cuenta = {};
-    DATA.casos.forEach(c => cuenta[c.tipo] = (cuenta[c.tipo]||0)+1);
-    const top = Object.entries(cuenta).sort((a,b)=>b[1]-a[1]).slice(0,6);
-    document.getElementById('chips').innerHTML =
-        `<span class="chip ${filtroTipo?'':'on'}" onclick="setChip('')">Todos</span>` +
-        top.map(([t,n])=>`<span class="chip ${filtroTipo===t?'on':''}" onclick="setChip('${t}')">${t} · ${n}</span>`).join('');
-
-    document.getElementById('conteo').textContent = `Mostrando ${lista.length} de ${DATA.casos.length} radicaciones`;
-
-    if (!lista.length){
-        document.getElementById('tabla-wrap').innerHTML = '<div class="vacio">No hay radicaciones que coincidan con el filtro.</div>';
-        return;
-    }
-
-    const filas = lista.map(c => `
-        <tr>
-            <td data-l="Ticket">${c.ticket ? `<span class="tk">${c.ticket}</span>` : '<span class="tk sin">sin ticket</span>'}</td>
-            <td data-l="Fecha">${c.fecha_radica ? `<span class="fecha">${c.fecha_radica.replace(' ','<br>')}</span>` : '—'}</td>
-            <td data-l="Trámite">
-                <div class="tipo">${c.tipo}</div>
-                <div class="cont">${c.contrato || ''}</div>
-            </td>
-            <td data-l="Centro zonal">${c.cz_full || '—'}</td>
-            <td data-l="Estado"><span class="badge ${clsEstado(c.estado)}">${c.estado}</span></td>
-            <td data-l="Respuesta ICBF" class="respcell">${c.respuesta_icbf ? `<div class="resp">${c.respuesta_icbf}</div>` : '<span class="resp">—</span>'}</td>
-        </tr>`).join('');
-
-    document.getElementById('tabla-wrap').innerHTML = `
-        <div class="tabla-scroll"><table>
-            <thead><tr>
-                <th>Ticket</th><th>Fecha</th><th>Trámite / contrato</th>
-                <th>Centro zonal</th><th>Estado</th><th>Respuesta ICBF</th>
-            </tr></thead>
-            <tbody>${filas}</tbody>
-        </table></div>`;
-}
-
-function setChip(t){ filtroTipo = (filtroTipo===t? '' : t); pintar(); }
-
-['q','f-tipo','f-cz','f-estado'].forEach(id =>
-    document.getElementById(id).addEventListener('input', pintar));
-
-if (sessionStorage.getItem(SESSION_KEY)) { document.getElementById('gate').style.display='none'; cargar(); }
-</script>
 </body>
 </html>
